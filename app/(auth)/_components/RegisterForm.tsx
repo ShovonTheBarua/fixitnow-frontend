@@ -8,21 +8,34 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldSeparator,
   FieldTitle,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { RegisterAction } from "../_actions/LoginAction";
+import { RegisterAction } from "../_actions/authActions";
 import Link from "next/link";
+import { useActionState, useEffect } from "react";
+import { toast } from "sonner";
 
 export function RegisterForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
+  const [state, action, pending] = useActionState(RegisterAction, false);
+
+  useEffect(() => {
+    if (!state) return;
+    if (state.success) {
+      toast.success("Sign up successful. Please Login");
+    }
+    if (!state.success) {
+      toast.error("registration failed");
+    }
+  }, [state]);
+
   return (
     <form
-      action={RegisterAction}
+      action={action}
       className={cn("flex flex-col gap-6 ", className)}
       {...props}
     >
@@ -70,16 +83,16 @@ export function RegisterForm({
         </Field>
 
         <Field>
-          <FieldLabel >Role</FieldLabel>
+          <FieldLabel>Role</FieldLabel>
 
           <RadioGroup name="role" defaultValue="USER" className="max-w-sm">
             <FieldLabel htmlFor="plus-plan">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>User</FieldTitle>
+                  <FieldTitle>Customer</FieldTitle>
                   <FieldDescription>I want book service</FieldDescription>
                 </FieldContent>
-                <RadioGroupItem value="USER" id="plus-plan" />
+                <RadioGroupItem value="CUSTOMER" id="plus-plan" />
               </Field>
             </FieldLabel>
             <FieldLabel htmlFor="pro-plan">
@@ -94,7 +107,13 @@ export function RegisterForm({
           </RadioGroup>
         </Field>
         <Field>
-          <Button type="submit">Create Account</Button>
+          {pending ? (
+            <Button className="bg-yellow-600" type="submit">
+              Creating . . . .
+            </Button>
+          ) : (
+            <Button>Create Account </Button>
+          )}
           <FieldDescription className="px-6 text-center">
             Already have an account? <Link href="/login">Sign in</Link>
           </FieldDescription>

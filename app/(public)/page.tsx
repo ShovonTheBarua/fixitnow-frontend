@@ -1,12 +1,9 @@
-import { getMe } from "@/service/getMe";
-import React, { Suspense } from "react";
-import Loading from "../loading";
+import React from 'react'
 
-const Homepage = async () => {
-  const user = await getMe();
+const home = () => {
+  return (
+    <div>home</div>
+  )
+}
 
-  console.log(user);
-  return <div>Homepage</div>;
-};
-
-export default Homepage;
+export default home

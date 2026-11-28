@@ -12,10 +12,9 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useActionState, useEffect } from "react";
-import { LoginAction } from "../_actions/LoginAction";
+import { LoginAction } from "../_actions/authActions";
 import { toast } from "sonner";
 
- 
 export function LoginForm({
   className,
   ...props
