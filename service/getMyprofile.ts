@@ -19,6 +19,5 @@ export const getMyProfile = async () => {
   );
 
   const result = await res.json();
-  console.log(result, " res");
-  return result;
+   return result;
 };

@@ -19,8 +19,7 @@ export const CreateProfile = async (
   });
 
   if (!formResult.success) {
-    console.log(formResult.error.issues[0].message, "zod error");
-    return { success: false, message: formResult.error.issues[0].message };
+     return { success: false, message: formResult.error.issues[0].message };
   }
 
   const res = await fetch(
@@ -37,10 +36,13 @@ export const CreateProfile = async (
 
   const result = await res.json();
 
+  if (result.success) {
+    revalidatePath("/dashboard/technician/profile");
+  }
+
   return result;
 
-  // console.log(result, "zod result");
-};
+ };
 
 export const UpdateProfile = async (
   profileId: string,
@@ -58,8 +60,7 @@ export const UpdateProfile = async (
   });
 
   if (!formResult.success) {
-    console.log(formResult.error.issues[0].message, "zod error");
-    return { success: false, message: formResult.error.issues[0].message };
+     return { success: false, message: formResult.error.issues[0].message };
   }
 
   const res = await fetch(

@@ -44,3 +44,38 @@ export type createProfileState = {
     userId: string;
   };
 };
+
+
+
+export type Category = {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type Technician = {
+  id: string;
+  image: string | null;
+  skills: string[];
+  pricing: string;
+  experience: number;
+  createdAt: string;
+  updatedAt: string;
+  userId: string;
+};
+
+export type Service = {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  image: string | null;
+  createdAt: string;
+  updatedAt: string;
+  categoryId: string;
+  technicianId: string;
+  category: Category;
+  technician: Technician;
+};

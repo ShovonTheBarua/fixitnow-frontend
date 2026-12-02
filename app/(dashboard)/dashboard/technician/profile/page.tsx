@@ -1,7 +1,6 @@
 import { getMyProfile } from "@/service/getMyprofile";
 import { CreateTechProfile } from "../_components/createTechProfile";
-import { profile } from "console";
-
+ 
 export default async function ProfilePage() {
   const res = await getMyProfile();
   const profile = res.data

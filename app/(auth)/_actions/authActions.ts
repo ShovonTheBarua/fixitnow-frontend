@@ -41,7 +41,7 @@ export const LoginAction = async (
 
     const decodedToken = jwt.decode(result.data.accessToken) as JwtPayload;
 
-    console.log(decodedToken, "token");
+    .log(decodedToken, "token");
     if (decodedToken?.role === "CUSTOMER") {
       redirect("/dashboard/customer", "replace");
     } else if (decodedToken?.role === "TECHNICIAN") {
@@ -65,8 +65,7 @@ export const RegisterAction = async (
     role: formData.get("role"),
   };
 
-  // console.log(payload, 'payload');
-
+ 
   const res = await fetch(`${process.env.BACKEND_API_URL}/api/users/register`, {
     method: "POST",
     headers: {

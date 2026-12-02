@@ -15,6 +15,24 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "i.ibb.co.com",
+      },
+      {
+        protocol: "https",
+        hostname: "i.ibb.co",
+      },
+    ],
+  },
 };
+
+// module.exports = {
+//   images: {
+//     remotePatterns: [new URL('https://i.ibb.co.com/**')],
+//   },
+// }
 
 export default nextConfig;
